@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceFlow | AI Calling Platform</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">V</span><div><b>VoiceFlow</b><small>CALLING PLATFORM</small></div></div>
+    <nav><a class="active" href="#overview">Overview</a><a href="#leads">Leads</a><a href="#calls">Call history</a><a href="/docs">API documentation ↗</a></nav>
+    <div class="sidebar-note"><span class="dot"></span> Demo environment<br><small>No live calls are placed</small></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1>Good to see you</h1><p class="muted">Manage sample leads and test your voice conversation workflow.</p></div><button class="refresh" onclick="loadAll()">↻ Refresh data</button></header>
+    <section class="notice"><b>Portfolio demo</b><span>All contacts are synthetic. Call requests are simulated and do not contact real phone numbers.</span></section>
+    <section class="stats" id="overview">
+      <article class="stat"><span>Total leads</span><strong id="lead-count">—</strong><small>Sample CRM records</small></article>
+      <article class="stat"><span>Call records</span><strong id="call-count">—</strong><small>Persisted in SQLite</small></article>
+      <article class="stat"><span>Service status</span><strong class="online">Operational</strong><small>FastAPI backend</small></article>
+    </section>
+    <section class="panel" id="leads">
+      <div class="panel-head"><div><p class="eyebrow">CRM</p><h2>Lead management</h2></div><button class="primary" onclick="showLeadForm()">＋ Add lead</button></div>
+      <div id="lead-form" class="form hidden">
+        <input id="new-id" placeholder="Lead ID (e.g. LEAD004)"><input id="new-name" placeholder="Customer name"><input id="new-phone" placeholder="Synthetic phone"><input id="new-interest" placeholder="Property interest"><input id="new-budget" type="number" placeholder="Budget (USD)">
+        <button class="primary" onclick="createLead()">Save lead</button><button class="secondary" onclick="hideLeadForm()">Cancel</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>LEAD</th><th>PROPERTY INTEREST</th><th>BUDGET</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="lead-rows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" id="calls">
+      <div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h2>Recent call history</h2></div><span class="pill">SIMULATED</span></div>
+      <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>LEAD ID</th><th>STATUS</th><th>CREATED</th></tr></thead><tbody id="call-rows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+    </section>
+    <footer>VoiceFlow Portfolio Demo · Built with Python, FastAPI and SQLite</footer>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
